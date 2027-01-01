@@ -530,7 +530,15 @@ sheets.forEach(x=>{
  if(opts.length===1)form.elements[k].value=opts[0].value
  }apply();location.hash='annales'}
 });
-el('List').onclick=e=>{const btn=e.target.closest('[data-as]');if(!btn)return;const x=sheets[btn.dataset.as];document.getElementById('clearSearch').click();location.hash='fiches';setTimeout(()=>{x.querySelector('details.reader').open=true;x.scrollIntoView({block:'start'})},100)};
+el('List').onclick=e=>{const btn=e.target.closest('[data-as]');if(!btn)return;const x=sheets[btn.dataset.as];document.getElementById('clearSearch').click();location.hash='fiches';setTimeout(()=>{if(location.hash!=='#fiches')return;x.querySelector('details.reader').open=true;x.scrollIntoView({block:'start'})},100)};
 apply()
 })();
+document.querySelector('.menu').addEventListener('click',event=>{
+ const link=event.target.closest('a[href^="#"]');
+ if(!link||event.defaultPrevented||event.button!==0||event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return;
+ // Only a main menu action clears transient selections. Contextual links keep their own filters.
+ for(const id of ['clearSearch','annClear','reset']) document.getElementById(id).click();
+ document.querySelectorAll('main details[open]').forEach(section=>section.open=false);
+ if(location.hash===link.hash)window.scrollTo(0,0);
+});
 </script></html>
